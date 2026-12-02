@@ -58,6 +58,12 @@ Custom MAPQ layers example:<br/>
 > samtools view -h file.bam | PretextMap -o map.pretext --mapqLayers "0,10,20,30"
 ```
 
+Single MAPQ layer examples (one threshold only):<br/>
+```sh
+> samtools view -h file.bam | PretextMap -o map.pretext --mapqLayers 0
+> samtools view -h file.bam | PretextMap -o map.pretext --mapqLayers 10
+```
+
 VCSqrt normalisation example:<br/>
 ```sh
 > samtools view -h file.bam | PretextMap -o map.pretext --norm vcsqrt
@@ -87,6 +93,10 @@ Note: also filtering with samtools view as in the above example (... seq_1 seq_2
 * --ultraRes: ultra resolution output for maximum detail in contact maps. Requires 40GB RAM (vs 16GB for --highRes, 3GB default). Use for large or high-coverage Hi-C datasets where fine-scale structure is important.
 
 * Long Hi-C data support: PretextMap supports long Hi-C data from mapped BAM files. The line buffer has been increased to 32KB to handle long SAM lines (e.g. from samtools view -h file.bam) produced by long-read Hi-C technologies (e.g. PacBio, Nanopore) where alignments can span many kilobases, without buffer overflow.
+
+## New options, version 1.1.0:<br/>
+* --mapqLayers: write multiple MAPQ threshold layers into one `.pretext` (default: 0,10)<br/>
+* --norm {kl, vcsqrt}: `kl` is the original row-maximum equalisation; `vcsqrt` uses raw-count sum levels then coverage weights `1/sqrt(coverage)`
 
 ## Recent fixes and improvements:<br/>
 * **Fixed SAM format header parsing**: Correctly handles SAM format header lines by properly skipping "LN:" prefix when parsing contig lengths from `@SQ` lines
