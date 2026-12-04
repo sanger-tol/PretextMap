@@ -86,13 +86,6 @@ example:<br/>
 Filtering will increase the map resolution, since you're mapping less sequence into a fixed number of bins.<br/>
 Note: also filtering with samtools view as in the above example (... seq_1 seq_2) is not nessesary, but is recommended purely for speed (provided your bam file is sorted and indexed).
 
-## New option, version 0.1.9:<br/>
-* --highRes: high resolution output, only supported by PretextView >=0.2.5
-
-## New option, version 0.2.4:<br/>
-* --ultraRes: ultra resolution output for maximum detail in contact maps. Requires 40GB RAM (vs 16GB for --highRes, 3GB default). Use for large or high-coverage Hi-C datasets where fine-scale structure is important.
-
-* Long Hi-C data support: PretextMap supports long Hi-C data from mapped BAM files. The line buffer has been increased to 32KB to handle long SAM lines (e.g. from samtools view -h file.bam) produced by long-read Hi-C technologies (e.g. PacBio, Nanopore) where alignments can span many kilobases, without buffer overflow.
 
 ## New options, version 1.1.0:<br/>
 * --mapqLayers: write multiple MAPQ threshold layers into one `.pretext` (default: 0,10)<br/>
@@ -110,6 +103,14 @@ Note: also filtering with samtools view as in the above example (... seq_1 seq_2
 * **Better error handling**: Extensive null pointer checks, buffer overflow protection, and informative error messages throughout the codebase
 * **Improved buffer management**: Increased line buffer size for pairs format (1MB) and improved `GetNextReadBuffer` function for more reliable file reading
 * **UTF-8 BOM support**: Automatic detection and skipping of UTF-8 Byte Order Mark (BOM) in input files
+
+## New option, version 0.2.4:<br/>
+* --ultraRes: ultra resolution output for maximum detail in contact maps. Requires 40GB RAM (vs 16GB for --highRes, 3GB default). Use for large or high-coverage Hi-C datasets where fine-scale structure is important.
+
+* Long Hi-C data support: PretextMap supports long Hi-C data from mapped BAM files. The line buffer has been increased to 32KB to handle long SAM lines (e.g. from samtools view -h file.bam) produced by long-read Hi-C technologies (e.g. PacBio, Nanopore) where alignments can span many kilobases, without buffer overflow.
+
+## New option, version 0.1.9:<br/>
+* --highRes: high resolution output, only supported by PretextView >=0.2.5
 
 # Map Format
 Contact maps are saved in a compressed texture format (hence the name). Maps can be read by PretextView (https://github.com/sanger-tol/PretextView). Expect pretext map files to take around 30 to 50 M of disk space each.
